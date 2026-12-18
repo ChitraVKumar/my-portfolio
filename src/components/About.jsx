@@ -1,4 +1,4 @@
-import profilePic from "../assets/chitra.jpg";
+import profilePic from "../assets/chitra-portrait.jpg";
 import { ABOUT_TEXT, CERTIFICATIONS, EDUCATION } from "../constants";
 import { Reveal, Section } from "./ui";
 
@@ -10,7 +10,7 @@ const About = () => (
           src={profilePic}
           alt="Portrait of Chitra V Kumar"
           loading="lazy"
-          className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover grayscale transition duration-500 hover:grayscale-0"
+          className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[68%_center]"
         />
       </Reveal>
 
