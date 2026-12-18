@@ -1,43 +1,43 @@
-import aboutImg from "../assets/graduate.jpg";
-import { ABOUT_TEXT, EDUCATION, CERTIFICATIONS } from "../constants";
-import SectionTitle from "./SectionTitle";
+import profilePic from "../assets/chitra.jpg";
+import { ABOUT_TEXT, CERTIFICATIONS, EDUCATION } from "../constants";
+import { Reveal, Section } from "./ui";
 
-const About = () => {
-  return (
-    <section id="about" className="border-b border-neutral-900 pb-16">
-      <SectionTitle number="01" eyebrow="About" title="From QA to data analysis" />
-      <div className="flex flex-wrap gap-y-10">
-        <div className="w-full lg:w-2/5 lg:pr-12">
-          <img
-            className="mx-auto w-64 rounded-2xl object-cover md:w-80"
-            src={aboutImg}
-            alt="Chitra at the University of Leicester graduation"
-          />
-        </div>
-        <div className="w-full space-y-4 text-neutral-400 lg:w-3/5">
+const About = () => (
+  <Section id="about" number="05" label="About" title="An analyst who automates her own reporting">
+    <div className="grid gap-12 lg:grid-cols-12">
+      <Reveal className="lg:col-span-4">
+        <img
+          src={profilePic}
+          alt="Portrait of Chitra V Kumar"
+          loading="lazy"
+          className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover grayscale transition duration-500 hover:grayscale-0"
+        />
+      </Reveal>
+
+      <Reveal delay={0.1} className="lg:col-span-8">
+        <div className="space-y-5 text-lg leading-relaxed text-muted">
           {ABOUT_TEXT.map((para, i) => (
-            <p key={i}>{para}</p>
+            <p key={i} className={i === 0 ? "text-ink" : ""}>{para}</p>
           ))}
-
-          <div className="grid gap-4 pt-6 sm:grid-cols-2">
-            {EDUCATION.map((edu) => (
-              <div key={edu.degree} className="rounded-xl border border-neutral-800 p-4">
-                <p className="font-semibold text-white">{edu.degree}</p>
-                <p className="text-sm">{edu.school}</p>
-                <p className="mt-1 text-sm text-cyan-300">
-                  {edu.detail} · {edu.years}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm">
-            <span className="text-neutral-500">Certification: </span>
-            {CERTIFICATIONS.join(" · ")}
-          </p>
         </div>
-      </div>
-    </section>
-  );
-};
+
+        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          {EDUCATION.map((edu) => (
+            <div key={edu.degree} className="bg-paper p-6">
+              <p className="label">{edu.years}</p>
+              <p className="mt-3 font-display text-lg font-semibold">{edu.degree}</p>
+              <p className="text-sm text-muted">{edu.school}</p>
+              <p className="mt-2 font-mono text-xs text-accent">{edu.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted">
+          <span className="label mr-2">Certified</span>
+          {CERTIFICATIONS.join(" · ")}
+        </p>
+      </Reveal>
+    </div>
+  </Section>
+);
 
 export default About;

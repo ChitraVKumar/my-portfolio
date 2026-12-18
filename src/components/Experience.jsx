@@ -1,38 +1,40 @@
 import { EXPERIENCES } from "../constants";
-import SectionTitle from "./SectionTitle";
+import { Reveal, Section } from "./ui";
 
-const Experience = () => {
-  return (
-    <section id="experience" className="border-b border-neutral-900 pb-16">
-      <SectionTitle number="02" eyebrow="Experience" title="Where I've made an impact" />
-      {/* Lesson: <ol> tells screen readers this is an ordered timeline, newest first. */}
-      <ol className="space-y-12">
-        {EXPERIENCES.map((job) => (
-          <li key={job.company} className="flex flex-wrap gap-y-2">
-            <p className="w-full font-mono text-sm text-neutral-500 lg:w-1/4">{job.years}</p>
-            <div className="w-full lg:w-3/4">
-              <h3 className="text-lg font-semibold text-white">
-                {job.role} <span className="text-cyan-300">· {job.company}</span>
+const Experience = () => (
+  <Section id="experience" number="03" label="Experience" title="QA to web to data: 7+ years in tech">
+    <ol>
+      {EXPERIENCES.map((job) => (
+        // <ol> may only contain <li>, so the animation wrapper goes inside it.
+        <li key={job.company} className="border-t border-line">
+          <Reveal className="grid gap-4 py-10 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <p className="font-mono text-xs text-muted">{job.years}</p>
+              <p className="label mt-2">{job.location}</p>
+            </div>
+            <div className="lg:col-span-9">
+              <h3 className="font-display text-2xl font-semibold tracking-tight">
+                {job.role} <span className="text-muted">· {job.company}</span>
               </h3>
-              <p className="mb-4 text-sm text-neutral-500">{job.location}</p>
-              <ul className="mb-4 list-disc space-y-2 pl-5 text-neutral-400 marker:text-neutral-600">
+              <ul className="mt-5 grid gap-3 text-muted md:grid-cols-2 md:gap-x-10">
                 {job.highlights.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point} className="flex gap-3 text-sm leading-relaxed">
+                    <span className="mt-0.5 text-accent">→</span>
+                    {point}
+                  </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-2">
-                {job.technologies.map((tech) => (
-                  <span key={tech} className="rounded bg-neutral-900 px-2 py-1 text-xs font-medium text-cyan-300">
-                    {tech}
-                  </span>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {job.technologies.map((t) => (
+                  <span key={t} className="chip">{t}</span>
                 ))}
               </div>
             </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-};
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  </Section>
+);
 
 export default Experience;

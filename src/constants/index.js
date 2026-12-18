@@ -8,7 +8,9 @@ export const PROFILE = {
   name: "Chitra V Kumar",
   role: "Data Analyst",
   // The headline answers "what do you do for me?" in one line.
-  headline: "I turn messy business data into clear decisions, and automate the reporting behind them.",
+  // Split in three so the middle words can be highlighted in the accent colour.
+  headline: ["I turn messy business data into ", "clear decisions", ", and automate the reporting behind them."],
+  status: "Open to Data Analyst roles",
   summary: `Data Analyst with 7+ years in tech across analytics, web development and QA. I analyse data in Python and SQL, build Power BI dashboards people actually use, and automate the manual reporting in between.`,
   // Put your resume PDF in /public with this exact name.
   resumeUrl: "/Chitra_V_Kumar_Resume.pdf",
@@ -98,6 +100,7 @@ export const EXPERIENCES = [
 export const PROJECTS = [
   {
     title: "Twitter Sentiment Analysis",
+    visual: "sentiment", // which mini chart to draw on the card
     tag: "NLP · Streamlit",
     problem: "Track public sentiment across ~75,000 tweets without reading them by hand.",
     built: "An end-to-end NLP pipeline, iterating from VADER to Naive Bayes, Logistic Regression and Random Forest, with a Streamlit dashboard for real-time monitoring and validation at each stage.",
@@ -108,6 +111,7 @@ export const PROJECTS = [
   },
   {
     title: "Real Estate Trend Analysis",
+    visual: "clusters", // which mini chart to draw on the card
     tag: "Machine Learning",
     problem: "Find regional market patterns and estimate prices across 50,000+ property records.",
     built: "A pipeline from raw ingestion to model output, using K-Means clustering to group regional markets and a Random Forest model to estimate property prices.",
@@ -117,6 +121,7 @@ export const PROJECTS = [
   },
   {
     title: "Revenue Analysis Framework",
+    visual: "revenue", // which mini chart to draw on the card
     tag: "Power BI",
     problem: "Give the business one view of customer segments and revenue KPIs on a £10M+ dataset.",
     built: "DAX-driven Power BI dashboards tracking customer segments and revenue KPIs.",
@@ -152,4 +157,48 @@ export const SKILL_GROUPS = [
     title: "Cloud & Tools",
     skills: ["REST APIs", "AWS (Basics)", "GCP BigQuery", "Git / GitHub", "Jupyter", "Jira"],
   },
+];
+
+export const NAV_LINKS = [
+  { label: "What I do", href: "#services" },
+  { label: "Work", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Toolkit", href: "#skills" },
+  { label: "About", href: "#about" },
+];
+
+// Lesson: this is the "Services" idea from the reference site, translated for an
+// analyst. Each card ends with a proof line taken straight from real experience.
+export const SERVICES = [
+  {
+    title: "Analyse",
+    tagline: "Find the money and the problems hiding in your data.",
+    description: "Exploratory and root-cause analysis in Python and SQL on large operational datasets, written up as clear recommendations.",
+    points: ["Exploratory & trend analysis", "Customer and supplier segmentation", "Data cleaning and validation", "Predictive models when they help"],
+    tools: ["Python", "SQL", "Pandas", "Scikit-learn"],
+    proof: "£1M+ in opportunities found in a £10M+ dataset",
+  },
+  {
+    title: "Visualise",
+    tagline: "Dashboards people open every morning.",
+    description: "Power BI and Tableau dashboards built with the people who use them, with DAX measures and data models that stay fast.",
+    points: ["KPI and performance dashboards", "Data modelling & DAX", "Power Query transformations", "Stakeholder requirements"],
+    tools: ["Power BI", "DAX", "Tableau", "Excel"],
+    proof: "Supplier dashboards for 50+ suppliers, +35% efficiency",
+  },
+  {
+    title: "Automate",
+    tagline: "Stop rebuilding the same report every week.",
+    description: "Python and SQL pipelines that pull from systems like SAP, check themselves and refresh reports without anyone touching them.",
+    points: ["Automated reporting", "ETL from SAP and APIs", "Data quality checks", "Documentation and handover"],
+    tools: ["Python", "SQL", "dbt", "SAP"],
+    proof: "40+ hours a week saved, 95% data accuracy",
+  },
+];
+
+export const PROCESS = [
+  { title: "Understand the question", text: "Start with the decision someone needs to make, not with the data." },
+  { title: "Clean & model", text: "Pull, validate and shape the data so every number can be trusted." },
+  { title: "Analyse & visualise", text: "Find the answer, then show it in a way that takes seconds to read." },
+  { title: "Automate & hand over", text: "Make it refresh on its own, and document it so others can own it." },
 ];

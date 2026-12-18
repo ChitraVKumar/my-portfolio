@@ -1,34 +1,54 @@
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
 import { PROFILE } from "../constants";
-import SectionTitle from "./SectionTitle";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FiMail } from "react-icons/fi";
+import { Reveal } from "./ui";
 
-// Lesson: contact details must be clickable. Plain text makes people copy-paste,
-// and many simply won't. (Phone number deliberately left off: public numbers
-// attract spam calls; recruiters will get it from your resume.)
+// Phone number deliberately left off: public numbers attract spam calls;
+// recruiters will get it from your resume.
 const Contact = () => {
+  const links = [
+    { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { label: "LinkedIn", value: "/in/codewithchitra", href: PROFILE.linkedin },
+    { label: "GitHub", value: "/ChitraVKumar", href: PROFILE.github },
+    { label: "Resume", value: "Download PDF", href: PROFILE.resumeUrl },
+  ];
+
   return (
-    <section id="contact" className="pb-24">
-      <SectionTitle number="05" eyebrow="Contact" title="Let's talk about your data problems." />
-      <p className="mb-8 max-w-xl text-neutral-400">
-        I&apos;m open to Data Analyst and BI Analyst roles. The fastest way to reach me is email.
-      </p>
-      <a
-        href={`mailto:${PROFILE.email}?subject=Opportunity%20for%20Chitra`}
-        className="inline-flex items-center gap-2 rounded-md bg-cyan-400 px-5 py-3 font-semibold text-neutral-950 transition hover:bg-cyan-300"
-      >
-        <FiMail /> {PROFILE.email}
-      </a>
-      <div className="mt-8 flex flex-wrap gap-6 text-neutral-400">
-        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
-          <FaLinkedin /> LinkedIn
+    <section id="contact" className="border-t border-line py-20 lg:py-28">
+      <Reveal>
+        <p className="label">06 — Contact</p>
+        <h2 className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-0.035em] lg:text-8xl">
+          Got data that should be <span className="text-accent">working harder?</span>
+        </h2>
+        <p className="mt-8 max-w-xl text-lg text-muted">
+          I&apos;m open to Data Analyst and BI Analyst roles. Email is the fastest way to reach me.
+        </p>
+        <a href={`mailto:${PROFILE.email}?subject=Opportunity%20for%20Chitra`} className="btn-primary mt-10">
+          <FiMail /> Say hello
         </a>
-        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
-          <FaGithub /> GitHub
-        </a>
-        {PROFILE.location && <span>{PROFILE.location}</span>}
+      </Reveal>
+
+      <div className="mt-20 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {links.map((l) => (
+          <a
+            key={l.label}
+            href={l.href}
+            target={l.href.startsWith("mailto") ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            className="group bg-paper p-6 transition-colors hover:bg-surface"
+          >
+            <p className="label flex items-center justify-between">
+              {l.label}
+              <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </p>
+            <p className="mt-3 truncate font-medium">{l.value}</p>
+          </a>
+        ))}
       </div>
-      <p className="mt-16 text-sm text-neutral-600">© {new Date().getFullYear()} {PROFILE.name}</p>
+
+      <footer className="mt-16 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-sm text-muted">
+        <p>{PROFILE.name} — {PROFILE.role}</p>
+        <p>© {new Date().getFullYear()}</p>
+      </footer>
     </section>
   );
 };
