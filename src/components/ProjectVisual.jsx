@@ -1,5 +1,5 @@
 // Lesson: until you have real screenshots (Phase 3), a simple abstract chart that hints
-// at the project's technique looks far better than a stock photo. No fake numbers on them.
+// at the project's technique looks far better than a stock photo. Only real numbers, never invented ones.
 
 // Deterministic "random" so the chart looks the same on every render.
 const seeded = (seed) => () => {
@@ -64,26 +64,47 @@ const Clusters = () => {
   );
 };
 
-const Revenue = () => {
-  const bars = [40, 55, 48, 70, 62, 85, 78, 96];
-  const bw = 22;
-  const gap = 12;
-  const x0 = 24;
-  const base = 160;
-  const pts = bars.map((v, i) => `${x0 + i * (bw + gap) + bw / 2},${base - v * 1.3 - 8}`).join(" ");
+// Real figures from the TutorLens README (simulated, anonymised data):
+// student S08's monthly average, and the three weakest topics.
+const TutorLens = () => {
+  const months = [
+    { m: "Oct", v: 52.5 },
+    { m: "Nov", v: 42.2 },
+    { m: "Dec", v: 38.4 },
+  ];
+  const topics = [
+    { t: "Word problems", v: 32 },
+    { t: "Area of polygons", v: 35 },
+    { t: "Surface area", v: 35 },
+  ];
+  const x = (i) => 24 + i * 52;
+  const y = (v) => 140 - (v - 30) * 4;
   return (
     <svg viewBox="0 0 300 180" className="h-full w-full">
-      <line x1="16" x2="290" y1={base} y2={base} className="stroke-line" />
-      {bars.map((v, i) => (
-        <rect key={i} x={x0 + i * (bw + gap)} y={base - v * 1.3} width={bw} height={v * 1.3} rx="3"
-          className={i === bars.length - 1 ? "fill-accent" : "fill-ink/15"} />
+      <text x="16" y="20" className="fill-muted font-mono text-[9px]">S08 MONTHLY AVG</text>
+      <line x1="16" x2="140" y1="150" y2="150" className="stroke-line" />
+      <polyline points={months.map((d, i) => `${x(i)},${y(d.v)}`).join(" ")} fill="none" className="stroke-accent" strokeWidth="2.5" strokeLinejoin="round" />
+      {months.map((d, i) => (
+        <g key={d.m}>
+          <circle cx={x(i)} cy={y(d.v)} r="4" className="fill-accent" />
+          <text x={x(i)} y={y(d.v) - 9} textAnchor="middle" className="fill-ink font-mono text-[10px]">{d.v}%</text>
+          <text x={x(i)} y="166" textAnchor="middle" className="fill-muted font-mono text-[9px]">{d.m}</text>
+        </g>
       ))}
-      <polyline points={pts} fill="none" className="stroke-ink" strokeWidth="2" strokeLinejoin="round" />
+      <text x="160" y="20" className="fill-muted font-mono text-[9px]">WEAKEST TOPICS</text>
+      {topics.map((d, i) => (
+        <g key={d.t} transform={`translate(160 ${38 + i * 40})`}>
+          <text y="0" className="fill-ink font-mono text-[9px]">{d.t}</text>
+          <rect y="6" width="124" height="10" rx="3" className="fill-ink/10" />
+          <rect y="6" width={(124 * d.v) / 100} height="10" rx="3" className="fill-ink/60" />
+          <text x="124" y="0" textAnchor="end" className="fill-muted font-mono text-[9px]">{d.v}%</text>
+        </g>
+      ))}
     </svg>
   );
 };
 
-const VISUALS = { sentiment: Sentiment, clusters: Clusters, revenue: Revenue };
+const VISUALS = { sentiment: Sentiment, clusters: Clusters, tutorlens: TutorLens };
 
 const ProjectVisual = ({ type }) => {
   const Visual = VISUALS[type];
