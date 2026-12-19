@@ -99,35 +99,37 @@ export const EXPERIENCES = [
 // Recruiters trust what they can click. Add a link the moment one exists.
 export const PROJECTS = [
   {
+    title: "TutorLens: AI Progress Reports",
+    visual: "tutorlens", // which mini chart to draw on the card
+    tag: "SQL · Python · Gemini AI",
+    problem: "Tutors track test scores in spreadsheets but rarely see trends, and writing parent updates takes hours.",
+    built: "An Excel → SQLite → Python pipeline that finds each student's monthly trend and weakest topics, then uses Gemini to draft a parent-ready report from only that student's numbers.",
+    result: "Flagged a student falling 52.5% → 38.4% in 3 months",
+    note: "Independent case study on simulated, anonymised data.",
+    technologies: ["Excel", "SQL", "SQLite", "Python", "pandas", "Gemini AI"],
+    // TODO: add the repo URL once the repository is made public.
+    links: { code: "", demo: "" },
+  },
+  {
+    title: "Manhattan Real Estate Analysis",
+    visual: "clusters",
+    tag: "Python · Machine Learning",
+    problem: "What drives sale prices across Manhattan, and can they be predicted from property features?",
+    built: "Cleaned 27,395 NYC sales records down to 22,798, explored price by neighbourhood and building class, then compared Linear Regression, Random Forest and per-cluster K-Means models.",
+    result: "Random Forest explained ~50% of price variance (R² 0.50)",
+    technologies: ["Python", "pandas", "Scikit-learn", "Random Forest", "K-Means"],
+    links: { code: "https://github.com/ChitraVKumar/Manhattan-Real-Estate-Analysis", demo: "" },
+  },
+  {
     title: "Twitter Sentiment Analysis",
-    visual: "sentiment", // which mini chart to draw on the card
+    visual: "sentiment",
     tag: "NLP · Streamlit",
-    problem: "Track public sentiment across ~75,000 tweets without reading them by hand.",
-    built: "An end-to-end NLP pipeline, iterating from VADER to Naive Bayes, Logistic Regression and Random Forest, with a Streamlit dashboard for real-time monitoring and validation at each stage.",
-    result: "91.71% classification accuracy",
+    problem: "Sort ~55,700 brand and gaming tweets into Positive, Negative or Neutral without reading them by hand.",
+    built: "An NLP pipeline (cleaning, lemmatisation, TF-IDF) comparing a VADER baseline with Naive Bayes, Logistic Regression and Random Forest, plus a Streamlit dashboard for single-tweet and CSV predictions.",
+    result: "91.7% accuracy, up from a 49% VADER baseline",
     technologies: ["Python", "Scikit-learn", "VADER", "Random Forest", "Streamlit"],
-    // TODO: replace with the repo URL and live Streamlit URL.
-    links: { code: "", demo: "" },
-  },
-  {
-    title: "Real Estate Trend Analysis",
-    visual: "clusters", // which mini chart to draw on the card
-    tag: "Machine Learning",
-    problem: "Find regional market patterns and estimate prices across 50,000+ property records.",
-    built: "A pipeline from raw ingestion to model output, using K-Means clustering to group regional markets and a Random Forest model to estimate property prices.",
-    result: "Regional market segments + price estimation model",
-    technologies: ["Python", "Pandas", "K-Means", "Random Forest"],
-    links: { code: "", demo: "" },
-  },
-  {
-    title: "Revenue Analysis Framework",
-    visual: "revenue", // which mini chart to draw on the card
-    tag: "Power BI",
-    problem: "Give the business one view of customer segments and revenue KPIs on a £10M+ dataset.",
-    built: "DAX-driven Power BI dashboards tracking customer segments and revenue KPIs.",
-    result: "Surfaced a £1M+ revenue opportunity",
-    technologies: ["Power BI", "DAX", "Power Query", "SQL"],
-    links: { code: "", demo: "" },
+    // TODO: add the live Streamlit URL once deployed.
+    links: { code: "https://github.com/ChitraVKumar/twitter-sentiment-analysis", demo: "" },
   },
 ];
 
