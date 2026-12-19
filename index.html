@@ -2,9 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <title>Chitra V Kumar — Data Analyst</title>
+    <meta
+      name="description"
+      content="Data Analyst with 7+ years in tech. Python, SQL and Power BI; I turn messy business data into clear decisions and automate the reporting behind them."
+    />
+    <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Lesson: these tags control the preview card when your link is shared on LinkedIn. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chitra V Kumar — Data Analyst" />
+    <meta
+      property="og:description"
+      content="Python, SQL and Power BI. I turn messy business data into clear decisions and automate the reporting behind them."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lesson: set the theme before React loads, so dark-mode users never see a white flash. -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

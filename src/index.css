@@ -1,9 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Lesson: colours are stored as "R G B" so Tailwind can add opacity (bg-accent/10). */
 :root {
-  font-family: "Inter", sans-serif;
+  --paper: 247 246 242;
+  --surface: 255 255 255;
+  --ink: 18 20 23;
+  --muted: 92 96 104;
+  --line: 226 224 217;
+  --accent: 67 56 202;
+  --accent-soft: 224 222 255;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: 13 14 17;
+  --surface: 21 23 27;
+  --ink: 236 236 232;
+  --muted: 150 154 162;
+  --line: 38 41 47;
+  --accent: 165 160 255;
+  --accent-soft: 40 38 82;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased transition-colors duration-300;
+  }
+  /* Sticky nav is ~72px tall: keep section headings from hiding under it. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+  .chip {
+    @apply rounded border border-line px-2 py-1 font-mono text-[11px] text-muted;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-paper transition hover:bg-accent;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-md border border-line px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

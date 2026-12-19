@@ -1,43 +1,40 @@
 import { EXPERIENCES } from "../constants";
-import { motion } from "framer-motion";
+import { Reveal, Section } from "./ui";
 
-const Experience = () => {
-  return (
-    <div className="border-b border-neutral-900 pb-4">
-        <motion.h1
-            whileInView={{ y: 0, opacity: 1 }}
-            initial={{ y: -100, opacity: 0 }}
-            transition={{ duration: 0.5 }} 
-            className="my-20 text-center text-4xl">Experience</motion.h1>
-        <div>
-            {EXPERIENCES.map((experience, index) => (
-                <div key={index} className="mb-8 flex flex-wrap lg:justify-center">
-                    <motion.div
-                        whileInView={{ x: 0, opacity: 1 }}
-                        initial={{ x: -100, opacity: 0 }}
-                        transition={{ duration: 1 }} 
-                        className="w-full lg:w-1/4">
-                        <p className="mb-2 text-sm text-neutral-400">{experience.year}</p>
-                    </motion.div>
-                    <motion.div 
-                        whileInView={{ x: 0, opacity: 1 }}
-                        initial={{ x: 100, opacity: 0 }}
-                        transition={{ duration: 1 }} 
-                        className="w-full max-w-xl lg:w-3/4">
-                        <h6 className="mb-2 font-semibold">
-                            {experience.role} -{" "}
-                            <span className="text-sm text-green-100">{experience.company}</span>
-                        </h6>
-                        <p className="mb-4 text-sm">{experience.description}</p>
-                        {experience.technologies.map((tech, index) => (
-                            <span key={index} className="mr-2 mt-4 rounded bg-neutral-900 px-2 py-1 text-sm font-medium text-green-400"> {tech}</span>
-                        ))}
-                    </motion.div>
-                </div>
-            ))}
-        </div>
-    </div>
-  );
-};
+const Experience = () => (
+  <Section id="experience" number="03" label="Experience" title="QA to web to data: 7+ years in tech">
+    <ol>
+      {EXPERIENCES.map((job) => (
+        // <ol> may only contain <li>, so the animation wrapper goes inside it.
+        <li key={job.company} className="border-t border-line">
+          <Reveal className="grid gap-4 py-10 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <p className="font-mono text-xs text-muted">{job.years}</p>
+              <p className="label mt-2">{job.location}</p>
+            </div>
+            <div className="lg:col-span-9">
+              <h3 className="font-display text-2xl font-semibold tracking-tight">
+                {job.role} <span className="text-muted">· {job.company}</span>
+              </h3>
+              <ul className="mt-5 grid gap-3 text-muted md:grid-cols-2 md:gap-x-10">
+                {job.highlights.map((point) => (
+                  <li key={point} className="flex gap-3 text-sm leading-relaxed">
+                    <span className="mt-0.5 text-accent">→</span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {job.technologies.map((t) => (
+                  <span key={t} className="chip">{t}</span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  </Section>
+);
 
 export default Experience;
