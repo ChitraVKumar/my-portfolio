@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 import { PROFILE, STATS } from "../constants";
-import DashboardCard from "./DashboardCard";
+import HeroPortrait from "./HeroPortrait";
 import { CountUp } from "./ui";
 
 const fadeUp = (delay = 0) => ({
@@ -51,7 +51,7 @@ const Hero = () => {
         </div>
 
         <div className="lg:col-span-5">
-          <DashboardCard />
+          <HeroPortrait />
         </div>
       </div>
 
