@@ -2,7 +2,7 @@ import { EXPERIENCES } from "../constants";
 import { Reveal, Section } from "./ui";
 
 const Experience = () => (
-  <Section id="experience" number="03" label="Experience" title="QA to web to data: 7+ years in tech">
+  <Section id="experience" number="03" label="Experience" title="From QA to web to data">
     <ol>
       {EXPERIENCES.map((job) => (
         // <ol> may only contain <li>, so the animation wrapper goes inside it.

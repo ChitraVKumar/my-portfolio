@@ -4,6 +4,13 @@
 // update your career story without touching any layout code.
 // ─────────────────────────────────────────────────────────────
 
+import churnImage from "../assets/projects/churn.webp";
+import ecommerceImage from "../assets/projects/ecommerce.webp";
+import manhattanImage from "../assets/projects/manhattan.webp";
+import mobilityImage from "../assets/projects/mobility.webp";
+import tutorlensImage from "../assets/projects/tutorlens.webp";
+import twitterImage from "../assets/projects/twitter.webp";
+
 export const PROFILE = {
   name: "Chitra V Kumar",
   role: "Data Analyst",
@@ -11,7 +18,7 @@ export const PROFILE = {
   // Split in three so the middle words can be highlighted in the accent colour.
   headline: ["I turn messy business data into ", "clear decisions", ", and automate the reporting behind them."],
   status: "Open to Data Analyst roles",
-  summary: `Data Analyst with 7+ years in tech across analytics, web development and QA. I analyse data in Python and SQL, build Power BI dashboards people actually use, and automate the manual reporting in between.`,
+  summary: `Data Analyst with 2 years of hands-on analytics experience and a background in web development and QA. I analyse data in Python and SQL, build Power BI dashboards people actually use, and automate the manual reporting in between.`,
   // Put your resume PDF in /public with this exact name.
   resumeUrl: "/Chitra_V_Kumar_Resume.pdf",
   email: "vchitra521rt@gmail.com",
@@ -24,7 +31,7 @@ export const PROFILE = {
 // Lesson: numbers are scanned before sentences are read.
 // Every number here must be one you can explain in an interview.
 export const STATS = [
-  { value: "7+", label: "Years in tech" },
+  { value: "2", label: "Years in data analytics" },
   { value: "40+", label: "Hours saved per week" },
   { value: "95%", label: "Data accuracy achieved" },
   { value: "£1M+", label: "Revenue opportunities found" },
@@ -96,40 +103,102 @@ export const EXPERIENCES = [
 ];
 
 // Lesson: a project is a mini case study — Problem → What I built → Result.
-// Recruiters trust what they can click. Add a link the moment one exists.
+// Recruiters trust what they can click, so every card links to its code and report.
+// Every figure below comes from that project's README. If one changes there, change it here.
+const REPO = "https://github.com/ChitraVKumar";
+
 export const PROJECTS = [
   {
-    title: "TutorLens: AI Progress Reports",
-    visual: "tutorlens", // which mini chart to draw on the card
-    tag: "SQL · Python · Gemini AI",
-    problem: "Tutors track test scores in spreadsheets but rarely see trends, and writing parent updates takes hours.",
-    built: "An Excel → SQLite → Python pipeline that finds each student's monthly trend and weakest topics, then uses Gemini to draft a parent-ready report from only that student's numbers.",
-    result: "Flagged a student falling 52.5% → 38.4% in 3 months",
-    note: "Independent case study on simulated, anonymised data.",
-    technologies: ["Excel", "SQL", "SQLite", "Python", "pandas", "Gemini AI"],
-    // TODO: add the repo URL once the repository is made public.
-    links: { code: "", demo: "" },
+    title: "E-commerce Sales Dashboard",
+    image: ecommerceImage,
+    imageAlt: "Sales dashboard with key figures, a monthly sales and profit chart, and profit by discount level",
+    tag: "Data analysis · Web development",
+    problem: "A store sells $2.3 million of goods and keeps only $286,000. Where does the profit go?",
+    built: "A Python analysis that traces the loss to its cause, and an interactive dashboard in plain JavaScript with filters, a state map and a calculator for testing a discount limit.",
+    result: "Discounts above 20% lost $135K",
+    note: "Sample Superstore data about a fictional retailer.",
+    technologies: ["Python", "pandas", "HTML", "CSS", "JavaScript"],
+    links: {
+      demo: "https://chitravkumar.github.io/-ecommerce-sales-dashboard/",
+      report: `${REPO}/-ecommerce-sales-dashboard/blob/main/REPORT.md`,
+      code: `${REPO}/-ecommerce-sales-dashboard`,
+    },
+  },
+  {
+    title: "Telco Customer Churn",
+    image: churnImage,
+    imageAlt: "Power BI dashboard showing churn rate by contract and by tenure, revenue lost and overall churn rate",
+    tag: "SQL · Power BI · Machine learning",
+    problem: "Which customers leave a telecom company, what does it cost, and who should be called first?",
+    built: "KPIs in SQL and Python that check each other, a Power BI dashboard, and a model that ranks 7,043 customers by their risk of leaving.",
+    result: "The riskiest 20% of customers include 51% of those who leave",
+    note: "IBM sample data about a fictional company. Model tested on 1,761 customers it had not seen.",
+    technologies: ["Python", "SQL", "Power BI", "DAX", "scikit-learn"],
+    links: {
+      demo: "",
+      report: `${REPO}/telco-customer-churn/blob/main/REPORT.md`,
+      code: `${REPO}/telco-customer-churn`,
+    },
+  },
+  {
+    title: "Bike-Share Demand Forecast",
+    image: mobilityImage,
+    imageAlt: "Bike-share dashboard with ride totals and a chart of rides per month over three years",
+    tag: "SQL · Forecasting · Web development",
+    problem: "When do people ride, how well can tomorrow be forecast, and where should bikes be left before the morning peak?",
+    built: "A DuckDB and Python pipeline over 3.02 million real rides, with a day-ahead forecast, a bike placement simulation and an interactive web dashboard.",
+    result: "21.4% forecast error, against 25.5% for the best simple rule",
+    note: "Public bike-share data for Jersey City and Hoboken. Tested on a full year the model had not seen.",
+    technologies: ["SQL", "DuckDB", "Python", "scikit-learn", "JavaScript"],
+    links: {
+      demo: "",
+      report: `${REPO}/Mobility-Metrics-Analysis/blob/main/reports/REPORT.md`,
+      code: `${REPO}/Mobility-Metrics-Analysis`,
+    },
   },
   {
     title: "Manhattan Real Estate Analysis",
-    visual: "clusters",
-    tag: "Python · Machine Learning",
-    problem: "What drives sale prices across Manhattan, and can they be predicted from property features?",
-    built: "Cleaned 27,395 NYC sales records down to 22,798, explored price by neighbourhood and building class, then compared Linear Regression, Random Forest and per-cluster K-Means models.",
-    result: "Random Forest explained ~50% of price variance (R² 0.50)",
-    technologies: ["Python", "pandas", "Scikit-learn", "Random Forest", "K-Means"],
-    links: { code: "https://github.com/ChitraVKumar/Manhattan-Real-Estate-Analysis", demo: "" },
+    image: manhattanImage,
+    imageAlt: "Bar chart of price error by model: neighborhood median 41.2%, linear regression 43.2%, random forest 33.7%, random forest with building history 30.3%",
+    tag: "Data cleaning · Machine learning",
+    problem: "What drives the price of a home in Manhattan, and how well can public records predict it?",
+    built: "Cleaned 27,395 New York City sales records down to 14,756 real home sales, compared neighborhoods and home types, and tested price models on later sales.",
+    result: "30% typical price error, against 41% for the neighborhood median",
+    note: "City sales records from August 2012 to August 2013.",
+    technologies: ["Python", "pandas", "scikit-learn", "Random Forest", "K-Means"],
+    links: {
+      demo: "",
+      report: `${REPO}/Manhattan-Real-Estate-Analysis/blob/main/REPORT.md`,
+      code: `${REPO}/Manhattan-Real-Estate-Analysis`,
+    },
   },
   {
     title: "Twitter Sentiment Analysis",
-    visual: "sentiment",
+    image: twitterImage,
+    imageAlt: "Dashboard page that classifies a typed tweet as negative and shows which words drove the answer",
     tag: "NLP · Streamlit",
-    problem: "Sort ~55,700 brand and gaming tweets into Positive, Negative or Neutral without reading them by hand.",
-    built: "An NLP pipeline (cleaning, lemmatisation, TF-IDF) comparing a VADER baseline with Naive Bayes, Logistic Regression and Random Forest, plus a Streamlit dashboard for single-tweet and CSV predictions.",
-    result: "91.7% accuracy, up from a 49% VADER baseline",
-    technologies: ["Python", "Scikit-learn", "VADER", "Random Forest", "Streamlit"],
-    // TODO: add the live Streamlit URL once deployed.
-    links: { code: "https://github.com/ChitraVKumar/twitter-sentiment-analysis", demo: "" },
+    problem: "Can a model tell whether a tweet about a brand is negative, neutral or positive, and how far can you trust it?",
+    built: "A comparison of four approaches on 10,032 tweets, and a Streamlit dashboard that explains each prediction. I also found repeated tweets in the dataset that inflated the first accuracy score, and fixed the test.",
+    result: "67.9% accuracy on unseen tweets, against 50.5% for VADER",
+    technologies: ["Python", "scikit-learn", "NLTK", "Streamlit", "Plotly"],
+    links: {
+      demo: "",
+      report: `${REPO}/twitter-sentiment-analysis/blob/main/REPORT.md`,
+      code: `${REPO}/twitter-sentiment-analysis`,
+    },
+  },
+  {
+    title: "TutorLens: Student Progress Reports",
+    image: tutorlensImage,
+    imageAlt: "Student progress dashboard with average scores and each student's distance from classmates",
+    tag: "SQL · Python · Web development",
+    problem: "Which students need help, what should they practise, and how do you tell their parents?",
+    built: "An Excel, SQLite and Python pipeline that finds trends and weak topics, a web dashboard for the tutor, and a written progress report for each student's parents.",
+    result: "12 parent reports from one command, and 2 students flagged for help",
+    note: "Independent case study on simulated data. No real students.",
+    technologies: ["Excel", "SQL", "Python", "pandas", "JavaScript"],
+    // The repository is private. Add the report and code links once it is public.
+    links: { demo: "", report: "", code: "" },
   },
 ];
 
@@ -152,12 +221,12 @@ export const SKILL_GROUPS = [
     skills: ["Scikit-learn", "Random Forest", "Logistic Regression", "Naive Bayes", "VADER", "K-Means"],
   },
   {
-    title: "AI & Automation",
-    skills: ["Claude", "ChatGPT", "GitHub Copilot", "Prompt engineering", "Zapier", "Python automation", "Streamlit"],
+    title: "Web Development",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Flask", "Django", "REST APIs"],
   },
   {
-    title: "Cloud & Tools",
-    skills: ["REST APIs", "AWS (Basics)", "GCP BigQuery", "Git / GitHub", "Jupyter", "Jira"],
+    title: "AI, Cloud & Tools",
+    skills: ["Claude", "ChatGPT", "GitHub Copilot", "Prompt engineering", "Zapier", "Streamlit", "AWS (Basics)", "GCP BigQuery", "Git / GitHub", "Jupyter", "Jira"],
   },
 ];
 
