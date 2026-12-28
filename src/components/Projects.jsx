@@ -41,6 +41,7 @@ const Projects = () => (
               <p className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-accent/10 px-4 py-2 font-display font-semibold text-accent">
                 <span className="label text-accent">Result</span> {project.result}
               </p>
+              {project.note && <p className="mt-3 text-xs italic text-muted">{project.note}</p>}
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
                 <div className="flex flex-wrap gap-2">
