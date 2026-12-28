@@ -2,7 +2,7 @@
 
 My portfolio site: six data projects, my experience, and how to reach me.
 
-**[Visit the site](https://my-portfolio-dusky-ten-38.vercel.app)**
+**[Visit the site](https://chitravkumar.vercel.app)**
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
