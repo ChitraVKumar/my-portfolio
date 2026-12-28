@@ -17,7 +17,7 @@ My portfolio site: six data projects, my experience, and how to reach me.
 | [Bike-Share Demand Forecast](https://github.com/ChitraVKumar/Mobility-Metrics-Analysis) | 21.4% day-ahead forecast error on 3.02 million real rides, against 25.5% for the best simple rule. |
 | [Manhattan Real Estate Analysis](https://github.com/ChitraVKumar/Manhattan-Real-Estate-Analysis) | 30% typical price error, against 41% for the neighborhood median. |
 | [Twitter Sentiment Analysis](https://github.com/ChitraVKumar/twitter-sentiment-analysis) | 67.9% accuracy on unseen tweets, against 50.5% for VADER. |
-| TutorLens | Student progress reports and a dashboard, built on simulated data. |
+| [TutorLens](https://github.com/ChitraVKumar/student-performance-tracker) | Student progress reports and a dashboard, built on simulated data. |
 
 ## How the site is built
 

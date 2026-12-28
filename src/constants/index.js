@@ -197,8 +197,11 @@ export const PROJECTS = [
     result: "12 parent reports from one command, and 2 students flagged for help",
     note: "Independent case study on simulated data. No real students.",
     technologies: ["Excel", "SQL", "Python", "pandas", "JavaScript"],
-    // The repository is private. Add the report and code links once it is public.
-    links: { demo: "", report: "", code: "" },
+    links: {
+      demo: "",
+      report: `${REPO}/student-performance-tracker/blob/main/REPORT.md`,
+      code: `${REPO}/student-performance-tracker`,
+    },
   },
 ];
 
