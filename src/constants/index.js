@@ -39,7 +39,7 @@ export const STATS = [
 
 export const ABOUT_TEXT = [
   `I started in QA at Electronic Arts, moved into web development at Tandem Digital, and found what I enjoy most: taking messy, manual work and making it run by itself.`,
-  `Most recently, as a Data Analyst at DHL Enviro Solutions, I replaced manual reporting with Python and SQL pipelines pulling from SAP, built Power BI dashboards for 50+ suppliers, and worked directly with Account Managers to turn their requirements into tools they use every day.`,
+  `Most recently, as a Data Analyst at DHL Enviro Solutions, I replaced manual reporting with Python and SQL pipelines pulling from SAP, built Power BI dashboards covering suppliers across the UK, and worked directly with Account Managers to turn their requirements into tools they use every day.`,
   `I hold an MSc in Cloud Computing (Distinction) from the University of Leicester, and I use AI assistants like Claude, ChatGPT and GitHub Copilot as part of how I design, debug and document solutions.`,
 ];
 
@@ -70,7 +70,7 @@ export const EXPERIENCES = [
     highlights: [
       "Automated manual reporting and data-handling end to end, saving 40+ hours per week and raising data accuracy to 95%.",
       "Built and maintained Python and SQL pipelines pulling operational data from SAP; monitored runs, diagnosed failures from logs and fixed anomalies.",
-      "Built Power BI supplier dashboards (DAX, Power Query) tracking 50+ suppliers, driving a 35% efficiency improvement.",
+      "Built Power BI supplier dashboards (DAX, Power Query) covering suppliers across the UK, driving a 35% efficiency improvement.",
       "Analysed a £10M+ operational dataset in Python and SQL, surfacing £1M+ in revenue opportunities.",
       "Turned requirements from 4 Account Managers into working data tools, validating every output before release.",
     ],
@@ -258,7 +258,7 @@ export const SERVICES = [
     description: "Power BI and Tableau dashboards built with the people who use them, with DAX measures and data models that stay fast.",
     points: ["KPI and performance dashboards", "Data modelling & DAX", "Power Query transformations", "Stakeholder requirements"],
     tools: ["Power BI", "DAX", "Tableau", "Excel"],
-    proof: "Supplier dashboards for 50+ suppliers, +35% efficiency",
+    proof: "Dashboards for suppliers across the UK, +35% efficiency",
   },
   {
     title: "Automate",

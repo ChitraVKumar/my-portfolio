@@ -13,7 +13,7 @@ const path = LINE.map((v, i) => `${i ? "L" : "M"}${(i / (LINE.length - 1)) * W},
 const KPIS = [
   { label: "Hrs saved / wk", value: "40+" },
   { label: "Accuracy", value: "95%" },
-  { label: "Suppliers", value: "50+" },
+  { label: "Efficiency", value: "+35%" },
 ];
 
 const HeroPortrait = () => {
@@ -46,7 +46,7 @@ const HeroPortrait = () => {
         transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="absolute -left-4 bottom-0 w-[85%] rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl backdrop-blur sm:-left-10"
         role="img"
-        aria-label="Key results: 40+ hours saved per week, 95% data accuracy, 50+ suppliers tracked"
+        aria-label="Key results: 40+ hours saved per week, 95% data accuracy, 35% efficiency improvement"
       >
         <div className="mb-3 flex items-center justify-between">
           <p className="font-display text-sm font-semibold">Weekly ops report</p>
